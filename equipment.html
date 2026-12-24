@@ -1,21 +1,126 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f15a00"><title>Equipment Details | S.K. Enterprises</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f15a00">
+<title>Equipment Details | S.K. Enterprises</title>
+
 <style>
-:root{--o:#f15a00;--ink:#111318;--muted:#626873;--line:#e7e7e7}*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f6f5}.wrap{width:min(1050px,92%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.brand img{width:58px;height:58px;object-fit:contain}.brand b{font-size:18px}.brand small{display:block;font-size:9px;letter-spacing:2px}.back{color:var(--o);font-weight:bold;text-decoration:none;font-size:13px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:55px 0}.visual,.details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px}.visual{min-height:380px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#ececea)}.machine-icon{font-size:110px;color:#34383e}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--o);font-weight:bold;text-transform:uppercase}.details h1{font-size:clamp(28px,4vw,40px);margin:12px 0}.rate{font-size:28px;font-weight:900;color:var(--o);margin:22px 0}.details p,.details li{color:var(--muted);line-height:1.75;font-size:14px}.details ul{padding-left:20px}.btn{display:inline-block;background:var(--o);color:#fff;text-decoration:none;padding:14px 20px;border-radius:8px;font-weight:bold;margin-top:12px}.note{font-size:11px!important;color:#777!important}.footer{padding:24px 0;color:#777;font-size:11px;border-top:1px solid var(--line)}@media(max-width:700px){.layout{grid-template-columns:1fr;padding:25px 0}.visual{min-height:220px}.visual .machine-icon{font-size:80px}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="assets/sk-logo.webp" alt="S.K. Enterprises logo"><span><b>S.K. ENTERPRISES</b><small>WE LIFT WITH SAFE</small></span></a><a class="back" href="index.html#equipment">← All Equipment</a></div></header>
-<main class="wrap"><div class="layout"><div class="visual"><div class="machine-icon" id="machineIcon">↗</div></div><article class="details"><div class="eyebrow">S.K. Enterprises · Equipment details</div><h1 id="machineName">Equipment</h1><p id="machineDescription">Rental information for your project requirements.</p><div class="rate" id="machineRate">Rate on request</div><h3>Rental enquiry information</h3><ul><li>Rental duration and worksite location are required for a quotation.</li><li>Final charges may depend on shifts, transportation, fuel and agreed terms.</li><li>Availability and final commercial terms must be confirmed by S.K. Enterprises.</li></ul><a class="btn" id="enquire" href="index.html#contact">Request Quotation →</a><p class="note">Rates shown are owner-provided indicative monthly rates. Confirm final rate and availability before booking.</p></article></div></main><footer class="footer"><div class="wrap">© 2026 S.K. Enterprises · WE LIFT WITH SAFE</div></footer>
+:root{--o:#f15a00;--ink:#111318;--muted:#626873;--line:#e7e7e7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f6f6f5}
+.wrap{width:min(1050px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:58px;height:58px;object-fit:contain}
+.brand b{font-size:18px}
+.brand small{display:block;font-size:9px;letter-spacing:2px}
+.back{color:var(--o);font-weight:bold;text-decoration:none;font-size:13px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:55px 0}
+.visual,.details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px}
+.visual{min-height:380px;display:grid;place-items:center;overflow:hidden}
+.visual img{width:100%;height:330px;object-fit:contain}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--o);font-weight:bold;text-transform:uppercase}
+.details h1{font-size:clamp(28px,4vw,40px);margin:12px 0}
+.rate{font-size:28px;font-weight:900;color:var(--o);margin:22px 0}
+.details p,.details li{color:var(--muted);line-height:1.75;font-size:14px}
+.details ul{padding-left:20px}
+.btn{display:inline-block;background:var(--o);color:#fff;text-decoration:none;padding:14px 20px;border-radius:8px;font-weight:bold;margin-top:12px}
+.note{font-size:11px!important;color:#777!important}
+.footer{padding:24px 0;color:#777;font-size:11px;border-top:1px solid var(--line)}
+@media(max-width:700px){
+.layout{grid-template-columns:1fr;padding:25px 0}
+.visual{min-height:220px}
+.visual img{height:220px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="index.html">
+<img src="sk-logo.webp" alt="S.K. Enterprises logo">
+<span><b>S.K. ENTERPRISES</b><small>WE LIFT WITH SAFE</small></span>
+</a>
+<a class="back" href="index.html#equipment">← All Equipment</a>
+</div>
+</header>
+
+<main class="wrap">
+<div class="layout">
+<div class="visual">
+<img id="machineImage" src="images/Boom%20Lift.jpg" alt="Rental equipment">
+</div>
+
+<article class="details">
+<div class="eyebrow">S.K. Enterprises · Equipment details</div>
+<h1 id="machineName">Equipment</h1>
+<p id="machineDescription">Rental information for your project requirements.</p>
+<div class="rate" id="machineRate">Rate on request</div>
+
+<h3>Rental enquiry information</h3>
+<ul>
+<li>Rental duration and worksite location are required for a quotation.</li>
+<li>Final charges may depend on shifts, transportation, fuel and agreed terms.</li>
+<li>Availability and final commercial terms must be confirmed by S.K. Enterprises.</li>
+</ul>
+
+<a class="btn" id="enquire" href="index.html#contact">Request Quotation →</a>
+<p class="note">Rates shown are owner-provided indicative monthly rates. Confirm final rate and availability before booking.</p>
+</article>
+</div>
+</main>
+
+<footer class="footer">
+<div class="wrap">© 2026 S.K. Enterprises · WE LIFT WITH SAFE</div>
+</footer>
+
 <script>
 const machines={
-'8 Meter Scissor Lift':['₹60,000 / month','▥','8 meter scissor lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'10 Meter Scissor Lift':['₹65,000 / month','▥','10 meter scissor lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'12 Meter Scissor Lift':['₹70,000 / month','▥','12 meter scissor lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'14 Meter Scissor Lift':['₹75,000–₹80,000 / month','▥','14 meter scissor lift category. Final rate within the supplied range depends on the requirement.'],
-'45 Feet Electric Boom Lift':['₹1,00,000 / month','↗','45 feet electric boom lift category. Confirm power, site and operating requirements.'],
-'45 Feet Boom Lift':['₹90,000 / month','↗','45 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'60 Feet Boom Lift':['₹1,00,000 / month','↗','60 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'66 Feet Boom Lift':['₹1,10,000 / month','↗','66 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'80 Feet Boom Lift':['₹1,50,000 / month','↗','80 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'86 Feet Boom Lift':['₹1,60,000 / month','↗','86 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
-'120 Feet Boom Lift':['₹2,00,000 / month','↗','120 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.']};
-const name=new URLSearchParams(location.search).get('machine');const item=machines[name];if(item){document.title=name+' | S.K. Enterprises';document.getElementById('machineName').textContent=name;document.getElementById('machineRate').textContent=item[0];document.getElementById('machineIcon').textContent=item[1];document.getElementById('machineDescription').textContent=item[2];document.getElementById('enquire').href='index.html#contact?equipment='+encodeURIComponent(name)}else{document.getElementById('machineName').textContent='Equipment not found';document.getElementById('machineDescription').textContent='Please return to the equipment catalogue and choose a machine.';document.getElementById('machineRate').textContent='';}
-</script></body></html>
+'8 Meter Scissor Lift':['₹60,000 / month','scissor','8 meter scissor lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'10 Meter Scissor Lift':['₹65,000 / month','scissor','10 meter scissor lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'12 Meter Scissor Lift':['₹70,000 / month','scissor','12 meter scissor lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'14 Meter Scissor Lift':['₹75,000–₹80,000 / month','scissor','14 meter scissor lift category. Final rate within the supplied range depends on the requirement.'],
+'45 Feet Electric Boom Lift':['₹1,00,000 / month','electric','45 feet electric boom lift category. Confirm power, site and operating requirements.'],
+'45 Feet Boom Lift':['₹90,000 / month','boom','45 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'60 Feet Boom Lift':['₹1,00,000 / month','boom','60 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'66 Feet Boom Lift':['₹1,10,000 / month','boom','66 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'80 Feet Boom Lift':['₹1,50,000 / month','boom','80 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'86 Feet Boom Lift':['₹1,60,000 / month','boom','86 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.'],
+'120 Feet Boom Lift':['₹2,00,000 / month','boom','120 feet boom lift category. Confirm specifications and site suitability with S.K. Enterprises.']
+};
+
+const images={
+scissor:'images/Scissor%20Lift.webp',
+electric:'images/Electric%20Boom%20Lift.jpg',
+boom:'images/Boom%20Lift.jpg'
+};
+
+const name=new URLSearchParams(location.search).get('machine');
+const item=machines[name];
+
+if(item){
+ document.title=name+' | S.K. Enterprises';
+ document.getElementById('machineName').textContent=name;
+ document.getElementById('machineRate').textContent=item[0];
+ document.getElementById('machineDescription').textContent=item[2];
+
+ const img=document.getElementById('machineImage');
+ img.src=images[item[1]];
+ img.alt=name;
+
+ document.getElementById('enquire').href=
+ 'index.html?equipment='+encodeURIComponent(name)+'#contact';
+}else{
+ document.getElementById('machineName').textContent='Equipment not found';
+ document.getElementById('machineDescription').textContent=
+ 'Please return to the equipment catalogue and choose a machine.';
+ document.getElementById('machineRate').textContent='';
+}
+</script>
+</body>
+</html>
