@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard | S.K. Enterprises</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#171717}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#15171b;color:white;padding:25px 16px}
+.brand{font-size:21px;font-weight:800;color:#ff681c;margin-bottom:8px}
+.tagline{font-size:11px;color:#aaa;margin-bottom:30px}
+.menu-title{font-size:11px;color:#888;margin:22px 10px 10px}
+.nav{display:block;width:100%;text-align:left;padding:12px;
+border:0;border-radius:7px;background:transparent;color:#ddd;
+font-size:14px;margin:4px 0;cursor:pointer}
+.nav.active,.nav:hover{background:#f15a00;color:white}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:18px 25px;display:flex;
+justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.content{padding:28px}
+h1{font-size:25px;margin:0 0 7px}
+.muted{color:#777;font-size:14px}
+.welcome{background:#fff;border-radius:12px;padding:23px;margin:20px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:11px;border:1px solid #eee}
+.card h3{font-size:15px;margin:0 0 9px}
+.card p{font-size:13px;color:#777;margin:0}
+.logout{border:0;background:#f15a00;color:white;padding:10px 15px;
+border-radius:7px;cursor:pointer}
+#status{color:#777;font-size:13px;margin-top:15px}
+@media(min-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ .sidebar{width:75px;padding:18px 8px}
+ .brand{font-size:12px;overflow-wrap:anywhere}
+ .tagline,.menu-title,.nav span{display:none}
+ .nav{text-align:center;font-size:18px;padding:13px 3px}
+ .content{padding:17px}
+ .topbar{padding:14px}
+ .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">S.K. ENTERPRISES</div>
+  <div class="tagline">WE LIFT WITH SAFE</div>
+
+  <div class="menu-title">MAIN MENU</div>
+  <button class="nav active">⌂ <span>Dashboard</span></button>
+  <button class="nav">♙ <span>Clients</span></button>
+  <button class="nav">▤ <span>Enquiries</span></button>
+  <button class="nav">▧ <span>Quotations & Invoices</span></button>
+  <button class="nav">₹ <span>Payments</span></button>
+
+  <div class="menu-title">OPERATIONS</div>
+  <button class="nav">▣ <span>Equipment</span></button>
+  <button class="nav">▦ <span>Availability</span></button>
+  <button class="nav">◷ <span>Working Hours</span></button>
+  <button class="nav">⚙ <span>Maintenance</span></button>
+  <button class="nav">▥ <span>Analytics</span></button>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <strong>Owner Panel</strong>
+    <button class="logout" id="logout">Logout</button>
+  </header>
+
+  <section class="content">
+    <h1>Owner Dashboard</h1>
+    <div class="muted">S.K. Enterprises · Private Business Management</div>
+
+    <div class="welcome">
+      <h2>Welcome, Santosh Kashid</h2>
+      <p class="muted">Manage your equipment rental business from one place.</p>
+      <div id="status">Checking secure owner access...</div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><h3>♙ Clients</h3><p>Manage registered client accounts.</p></div>
+      <div class="card"><h3>▤ Enquiries</h3><p>Review quotation and booking requests.</p></div>
+      <div class="card"><h3>▧ Documents</h3><p>Manage quotations and invoices.</p></div>
+      <div class="card"><h3>₹ Payments</h3><p>Track paid and pending amounts.</p></div>
+      <div class="card"><h3>▣ Equipment</h3><p>Manage machines and availability.</p></div>
+      <div class="card"><h3>▥ Analytics</h3><p>Review business performance.</p></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script type="module">
+import { supabase } from "./supabase-client.js";
+
+const status = document.getElementById("status");
+
+async function checkOwner() {
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    window.location.replace("owner-login.html");
+    return;
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("full_name, role")
+    .eq("id", user.id)
+    .single();
+
+  if (profileError || profile?.role !== "owner") {
+    await supabase.auth.signOut();
+    window.location.replace("owner-login.html");
+    return;
+  }
+
+  status.textContent = "Secure owner session active.";
+}
+
+document.getElementById("logout").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  window.location.replace("owner-login.html");
+});
+
+checkOwner();
+</script>
+</body>
+</html>
