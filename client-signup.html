@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Registration | S.K. Enterprises</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f5f7;display:grid;place-items:center;min-height:100vh;padding:20px}
+.card{background:white;padding:30px;border-radius:14px;width:100%;max-width:420px;box-shadow:0 5px 25px #0001}
+h2{margin-top:0;color:#f15a00}
+input,button{width:100%;padding:13px;margin:9px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
+button{background:#f15a00;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.note{font-size:13px;color:#666}
+#message{font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>S.K. Enterprises</h2>
+<h3>Client Registration</h3>
+<p class="note">Create your client account using your email.</p>
+
+<form id="signupForm">
+<input id="name" placeholder="Full Name" required>
+<input id="email" type="email" placeholder="Email Address" required>
+<button type="submit">Send Verification OTP</button>
+</form>
+
+<div id="otpSection" hidden>
+<p>Enter the 8-digit OTP sent to your email.</p>
+<input id="otp" inputmode="numeric" maxlength="8" placeholder="Enter OTP">
+<button id="verifyBtn">Verify & Create Account</button>
+</div>
+
+<p id="message"></p>
+<p class="note">Already registered? <a href="client-login.html">Login here</a></p>
+</div>
+
+<script type="module">
+import { supabase } from "./supabase-client.js";
+
+const form = document.getElementById("signupForm");
+const otpSection = document.getElementById("otpSection");
+const message = document.getElementById("message");
+const verifyBtn = document.getElementById("verifyBtn");
+
+let email = "";
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  email = document.getElementById("email").value.trim();
+
+  message.textContent = "Sending OTP...";
+
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: {
+      shouldCreateUser: true,
+      data: { full_name: name }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  form.hidden = true;
+  otpSection.hidden = false;
+  message.textContent = "OTP sent. Check your email.";
+});
+
+verifyBtn.addEventListener("click", async () => {
+  const token = document.getElementById("otp").value.trim();
+
+  if (!/^\d{8}$/.test(token)) {
+    message.textContent = "Enter a valid 8-digit OTP.";
+    return;
+  }
+
+  verifyBtn.disabled = true;
+  message.textContent = "Verifying OTP...";
+
+  const { error } = await supabase.auth.verifyOtp({
+    email,
+    token,
+    type: "email"
+  });
+
+  verifyBtn.disabled = false;
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Account created successfully! Redirecting...";
+  window.location.href = "client-dashboard.html";
+});
+</script>
+</body>
+</html>
