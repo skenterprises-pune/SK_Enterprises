@@ -1,132 +1,191 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Owner Dashboard | S.K. Enterprises</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#171717}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#15171b;color:white;padding:25px 16px}
-.brand{font-size:21px;font-weight:800;color:#ff681c;margin-bottom:8px}
-.tagline{font-size:11px;color:#aaa;margin-bottom:30px}
-.menu-title{font-size:11px;color:#888;margin:22px 10px 10px}
-.nav{display:block;width:100%;text-align:left;padding:12px;
-border:0;border-radius:7px;background:transparent;color:#ddd;
-font-size:14px;margin:4px 0;cursor:pointer}
-.nav.active,.nav:hover{background:#f15a00;color:white}
-.main{flex:1;min-width:0}
-.topbar{background:white;padding:18px 25px;display:flex;
-justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.content{padding:28px}
-h1{font-size:25px;margin:0 0 7px}
-.muted{color:#777;font-size:14px}
-.welcome{background:#fff;border-radius:12px;padding:23px;margin:20px 0}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:11px;border:1px solid #eee}
-.card h3{font-size:15px;margin:0 0 9px}
-.card p{font-size:13px;color:#777;margin:0}
-.logout{border:0;background:#f15a00;color:white;padding:10px 15px;
-border-radius:7px;cursor:pointer}
-#status{color:#777;font-size:13px;margin-top:15px}
-@media(min-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){
- .sidebar{width:75px;padding:18px 8px}
- .brand{font-size:12px;overflow-wrap:anywhere}
- .tagline,.menu-title,.nav span{display:none}
- .nav{text-align:center;font-size:18px;padding:13px 3px}
- .content{padding:17px}
- .topbar{padding:14px}
- .cards{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-<div class="layout">
-
-<aside class="sidebar">
-  <div class="brand">S.K. ENTERPRISES</div>
-  <div class="tagline">WE LIFT WITH SAFE</div>
-
-  <div class="menu-title">MAIN MENU</div>
-  <button class="nav active">⌂ <span>Dashboard</span></button>
-  <button class="nav">♙ <span>Clients</span></button>
-  <button class="nav">▤ <span>Enquiries</span></button>
-  <button class="nav">▧ <span>Quotations & Invoices</span></button>
-  <button class="nav">₹ <span>Payments</span></button>
-
-  <div class="menu-title">OPERATIONS</div>
-  <button class="nav">▣ <span>Equipment</span></button>
-  <button class="nav">▦ <span>Availability</span></button>
-  <button class="nav">◷ <span>Working Hours</span></button>
-  <button class="nav">⚙ <span>Maintenance</span></button>
-  <button class="nav">▥ <span>Analytics</span></button>
-</aside>
-
-<main class="main">
-  <header class="topbar">
-    <strong>Owner Panel</strong>
-    <button class="logout" id="logout">Logout</button>
-  </header>
-
-  <section class="content">
-    <h1>Owner Dashboard</h1>
-    <div class="muted">S.K. Enterprises · Private Business Management</div>
-
-    <div class="welcome">
-      <h2>Welcome, Santosh Kashid</h2>
-      <p class="muted">Manage your equipment rental business from one place.</p>
-      <div id="status">Checking secure owner access...</div>
-    </div>
-
-    <div class="cards">
-      <div class="card"><h3>♙ Clients</h3><p>Manage registered client accounts.</p></div>
-      <div class="card"><h3>▤ Enquiries</h3><p>Review quotation and booking requests.</p></div>
-      <div class="card"><h3>▧ Documents</h3><p>Manage quotations and invoices.</p></div>
-      <div class="card"><h3>₹ Payments</h3><p>Track paid and pending amounts.</p></div>
-      <div class="card"><h3>▣ Equipment</h3><p>Manage machines and availability.</p></div>
-      <div class="card"><h3>▥ Analytics</h3><p>Review business performance.</p></div>
-    </div>
-  </section>
-</main>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef0f1;color:#16242f}
+nav{background:#16242f;padding:12px;display:flex;gap:8px;flex-wrap:wrap}
+button{background:#e25200;color:#fff;border:0;border-radius:4px;padding:9px 14px;cursor:pointer}
+main{padding:16px;max-width:1150px;margin:auto}[hidden]{display:none!important}
+input,select,textarea{width:100%;padding:8px;margin:3px 0 9px;border:1px solid #ccc;border-radius:4px;font:inherit}
+input[type=checkbox]{width:auto}
+.box{background:#fff;padding:14px;border-radius:6px;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#paper{background:#fff;padding:20px;font-size:13px;line-height:1.5;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #555;padding:6px;text-align:left}
+.num{text-align:right}.head{display:flex;gap:14px;align-items:center;border-bottom:3px solid #e25200;padding-bottom:8px}
+.pre{white-space:pre-wrap}.small{font-size:10px;line-height:1.2;margin:4px 0}.small td,.small th{padding:2px 4px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:12mm}nav,.form,h2{display:none!important}body{background:#fff}main,#paper{padding:0;max-width:none}.cols{display:block}}
+</style></head><body>
+<nav>
+<button data-tab="enq">Enquiries <b id="badge"></b></button><button data-tab="cli">Clients</button><button data-tab="doc">Create</button><button data-tab="old">Saved documents</button><button id="logout">Logout</button>
+</nav>
+<main hidden>
+<section id="enq"><h2>Received enquiries</h2><div id="enqList"></div></section>
+<section id="cli" hidden><h2>Clients</h2>
+<form id="cliForm" class="box"><input name="name" placeholder="Company name" required><textarea name="address" placeholder="Address"></textarea><input name="gstin" placeholder="GSTIN"><input name="phone" placeholder="Phone"><button>Add client</button></form>
+<div id="cliList"></div></section>
+<section id="doc" hidden><div class="cols">
+<div class="form box">
+<select id="type"><option value="INV">Invoice</option><option value="QTN">Quotation</option><option value="COMP">Competency Certificate</option><option value="EXP">Experience Certificate</option><option value="MNT">Maintenance Report</option><option value="TS">Timesheet</option></select>
+<select id="pick"><option value="">Choose saved client</option></select>
+<input id="date" type="date"><input id="title" placeholder="Heading">
+<div id="ts"><input id="company" placeholder="Company name"><input id="operator" placeholder="Operator name"><input id="site" placeholder="Job site"><input id="machine" placeholder="Equipment and Sr. no"><input id="month" type="month"><button id="toInv">Make invoice from this</button><div id="days"></div></div>
+<div class="money"><textarea id="to" rows="4" placeholder="To: company, address, GSTIN"></textarea>
+<textarea id="ship" placeholder="Shipped to / site location"></textarea>
+<textarea id="meta" rows="4" placeholder="Vendor code, W.O. no, W.O. date, Kind attn"></textarea>
+<input id="equip" placeholder="Equipment details">
+<b>Rows</b><div id="rows"></div><button id="addRow">+ Row</button>
+<p><label><input id="tax" type="checkbox"> Add SGST 9% + CGST 9%</label></p></div>
+<div id="qt"><b>Terms</b><div id="terms"></div><button id="addTerm">+ Term</button></div>
+<textarea id="body" rows="9" placeholder="Certificate / report text"></textarea>
+<textarea id="info" rows="6" placeholder="PAN, GSTIN, bank details (saved only on this device)"></textarea>
+<label>Stamp and signature image<input id="sign" type="file" accept="image/*"></label>
+<button id="save">Save</button> <button id="pdf">Download PDF</button> <button id="fresh">New</button>
 </div>
-
+<div id="paper"></div>
+</div></section>
+<section id="old" hidden><h2>Saved documents</h2><div id="docList"></div></section>
+</main>
 <script type="module">
-import { supabase } from "./supabase-client.js";
+import { supabase as db } from "./supabase-client.js";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const fmt=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ok=({data,error})=>{if(error){alert(error.message);throw error}return data};
 
-const status = document.getElementById("status");
+const {data:{user}}=await db.auth.getUser();
+const prof=user&&(await db.from('profiles').select('role').eq('id',user.id).single()).data;
+if(prof?.role!=='owner'){location.replace('owner-login.html');throw 0}
+document.querySelector('main').hidden=false;
 
-async function checkOwner() {
-  const { data: { user }, error } = await supabase.auth.getUser();
+const show=t=>document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t);
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{show(b.dataset.tab);load()});
+$('logout').onclick=async()=>{await db.auth.signOut();location.replace('owner-login.html')};
 
-  if (error || !user) {
-    window.location.replace("owner-login.html");
-    return;
-  }
-
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("full_name, role")
-    .eq("id", user.id)
-    .single();
-
-  if (profileError || profile?.role !== "owner") {
-    await supabase.auth.signOut();
-    window.location.replace("owner-login.html");
-    return;
-  }
-
-  status.textContent = "Secure owner session active.";
+function words(n){
+const a=' One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' ');
+const t='  Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+const w=x=>x<20?a[x]:x<100?t[x/10|0]+(x%10?' '+a[x%10]:''):a[x/100|0]+' Hundred'+(x%100?' '+w(x%100):'');
+let out=[];
+for(const [v,l] of [[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']]){const q=Math.floor(n/v);if(q){out.push((q>99?words(q):w(q))+' '+l);n%=v}}
+if(n)out.push(w(n));
+return out.join(' ')||'Zero';
 }
 
-document.getElementById("logout").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  window.location.replace("owner-login.html");
-});
+let cur=null,clients=[],rows=[],terms=[];
+const fields=['title','date','to','ship','meta','equip','body','company','operator','site','machine','month'];
+let days=[];
+const money=()=>['INV','QTN'].includes($('type').value);
+const row=(d='',sac='',q='1',u='MONTH',r='',div=1,on=true,minus=false)=>({d,sac,q,u,r,div,on,minus});
+const TERMS=[['Payment','100% payment with transportation in advance. Monthly bill payment within 7 days of bill submission. Advance will be adjusted in last bill.'],['Overtime','Extra working will be charged on pro-rata basis.'],['GST','GST @ 18% extra.'],['Transportation','Transportation charges for both sides will be provided by your company.'],['Loading / Unloading','At your scope and at your end.'],['Work Order','Equipment will be dispatched only after receipt of confirmed work order.'],['Accommodation','At your scope.'],['Diesel / Electric','Diesel / electric for operating the equipment will be provided by you at your cost.'],['Idle Charges','Idle charges due to client reasons (labour strike, heavy rain, material unavailability, no permission) are payable.'],['Shifts','Charges valid for 10 hours shift (including 1 hour lunch break) and 26 shifts in a month. Sunday is weekly off.'],['Local Issue','Any local issue will be solved by you.']];
+const START={
+INV:{title:'TAX INVOICE',meta:'Vendor Code: N/A\nW.O. No:\nW.O. Date:\nKind Attn:',tax:true,rows:[row('Rental charges for ... \nFor period: ... to ...','997319','1','MONTH','95000'),row('Shifts worked','','26','Shift','95000',26),row('Less: operator salary paid by client','','1','','',1,false,true),row('Transportation','','1','Both side','',1,false),row('Loading / unloading','','1','','',1,false)]},
+QTN:{title:'QUOTATION',tax:false,rows:[row('Hiring charges for 45 Feet Electric Boom Lift','','1','MONTH','95000'),row('Transportation','','1','Both side','10000')]},
+COMP:{title:'COMPETENCY CERTIFICATE',body:'This is to certify that Mr. ________, employee working with SK ENTERPRISES as Aerial Work Platform (AWP) Operator. He is competent to operate Scissor Lift & Boom Lift up to ____ feet height. He has a working experience of ____ years as per documents available at SK ENTERPRISES.\n\nIt is also certified that this certificate has been issued after checking and confirmation of this competency by our competent Technical-in-charge.'},
+EXP:{title:'EXPERIENCE CERTIFICATE',body:'This is to certify that Mr. ________ has worked with SK ENTERPRISES as ________ from ________ to ________.'},
+TS:{title:'Working Hours Sheet'},
+MNT:{title:'MAINTENANCE REPORT',body:'Equipment:\nSerial No:\nSite:\nWork done:\nParts replaced:\nRemarks:'}};
+// Rows with ÷26: the row amount is per shift (monthly rate / 26)
+function editors(){
+$('days').innerHTML=days.map((x,i)=>`<div class="box" data-a="days" data-i="${i}"><b>${x.d}</b><div class="row"><input type="time" data-k="a" value="${esc(x.a)}"><input type="time" data-k="b" value="${esc(x.b)}"><input type="number" data-k="bd" value="${esc(x.bd)}" placeholder="B/D hours"><input data-k="rm" value="${esc(x.rm)}" placeholder="Remarks"></div></div>`).join('');
+$('rows').innerHTML=rows.map((x,i)=>`<div class="box it" data-a="rows" data-i="${i}"><label><input type="checkbox" data-k="on" ${x.on?'checked':''}> Include</label><textarea data-k="d">${esc(x.d)}</textarea><div class="row"><input data-k="sac" value="${esc(x.sac)}" placeholder="SAC"><input data-k="u" value="${esc(x.u)}" placeholder="Unit"><input data-k="q" type="number" value="${esc(x.q)}" placeholder="Qty"><input data-k="r" type="number" value="${esc(x.r)}" placeholder="Rate"></div><label><input type="checkbox" data-k="div" ${x.div>1?'checked':''}> Monthly rate ÷ 26</label> <label><input type="checkbox" data-k="minus" ${x.minus?'checked':''}> Minus</label> <button data-del>Remove</button></div>`).join('');
+$('terms').innerHTML=terms.map((t,i)=>`<div class="box it" data-a="terms" data-i="${i}"><label><input type="checkbox" data-k="on" ${t.on?'checked':''}> Include</label><input data-k="p" value="${esc(t.p)}"><textarea data-k="t">${esc(t.t)}</textarea></div>`).join('');
+}
+const read=()=>({...Object.fromEntries(fields.map(f=>[f,$(f).value])),info:$('info').value,tax:$('tax').checked,rows,terms,days});
 
-checkOwner();
-</script>
-</body>
-</html>
+function calc(x){
+if(!x.a||!x.b)return{h:0,sh:0,ot:0};
+const min=t=>+t.slice(0,2)*60+ +t.slice(3);
+const h=Math.round(((min(x.b)-min(x.a)+1440)%1440-(+x.bd||0)*60)/6)/10;
+return{h,sh:h>0?1:0,ot:Math.max(0,Math.round((h-10)*10)/10)};
+}
+const totals=()=>days.reduce((t,x)=>{const c=calc(x);return{sh:t.sh+c.sh,ot:t.ot+c.ot}},{sh:0,ot:0});
+function monthDays(){
+const [y,m]=$('month').value.split('-').map(Number);
+days=y?Array.from({length:new Date(y,m,0).getDate()},(_,i)=>({d:`${String(i+1).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`,a:'',b:'',bd:'',rm:new Date(y,m-1,i+1).getDay()?'':'Sunday'})):[];
+}
+function sheet(d){
+const t=totals();
+return`<h2 style="display:block!important;text-align:center;margin:0">SK ENTERPRISES</h2><p style="text-align:center;margin:0">Contact No: 8668675066 / 9970865066<br><b>${esc(d.title)}</b></p>
+<p>Company: <b>${esc(d.company)}</b> | Operator: <b>${esc(d.operator)}</b><br>Job site: <b>${esc(d.site)}</b> | Equipment: <b>${esc(d.machine)}</b></p>
+<table class="small"><tr><th>Date</th><th>Start</th><th>Stop</th><th>Hrs</th><th>Shift</th><th>OT</th><th>B/D</th><th>Operator sign</th><th>Staff sign</th><th>Remarks</th></tr>${days.map(x=>{const c=calc(x);return`<tr><td>${x.d}</td><td>${esc(x.a)}</td><td>${esc(x.b)}</td><td>${c.h||''}</td><td>${c.sh||''}</td><td>${c.ot||''}</td><td>${esc(x.bd)}</td><td></td><td></td><td>${esc(x.rm)}</td></tr>`}).join('')}</table>
+<p><b>Total shifts: ${t.sh} | Total OT hours: ${Math.round(t.ot*10)/10}</b></p>`;
+}
+function render(){
+const d=read(),type=$('type').value,m=money();
+$('ts').hidden=type!=='TS';document.querySelector('.money').hidden=!m;$('qt').hidden=type!=='QTN';$('body').hidden=m||type==='TS';$('info').hidden=type!=='INV';
+if(type==='TS'){$('paper').innerHTML=sheet(d);return}
+const no=cur&&m?esc(cur.number):'(save)',dt=esc(d.date.split('-').reverse().join('/'));
+let h=`<img src="sk-header.jpg" style="width:100%" alt="S.K. Enterprises"><h3 style="text-align:center">${esc(d.title)}</h3>`;
+if(m){
+h+=`<table><tr><td class="pre" style="width:55%"><b>To,</b>\n${esc(d.to)}</td><td class="pre"><b>${type==='INV'?'Invoice':'Quotation'} No: ${no}\nDate: ${dt}</b>\n${esc(d.meta)}</td></tr>${d.ship?`<tr><td class="pre" colspan="2"><b>Shipped to / Site:</b> ${esc(d.ship)}</td></tr>`:''}</table>${d.equip?`<b>Equipment details:</b> ${esc(d.equip)}`:''}`;
+let sub=0,n=0;
+const list=rows.filter(x=>x.on).map(x=>{const amt=Math.round((+x.r||0)*(+x.q||0)/x.div*100)/100*(x.minus?-1:1);sub+=amt;return`<tr><td>${++n}</td><td class="pre">${esc(x.d)}</td><td>${esc(x.sac)}</td><td>${esc(x.q)}</td><td class="num">${fmt((+x.r||0)/x.div)}</td><td>${esc(x.u)}</td><td class="num">${fmt(amt)}</td></tr>`}).join('');
+h+=`<table><tr><th>Sr</th><th>Description</th><th>SAC</th><th>Qty</th><th>Rate</th><th>Unit</th><th>Amount</th></tr>${list}`;
+if(d.tax){
+const tax=Math.round(sub*9)/100,total=Math.round((sub+2*tax)*100)/100,p=Math.round(total*100),ps=p%100;
+const line=(l,v)=>`<tr><td colspan="6" class="num"><b>${l}</b></td><td class="num">${fmt(v)}</td></tr>`;
+h+=line('Sub total',sub)+line('SGST @9%',tax)+line('CGST @9%',tax)+line('Grand total',total)+`</table><p><b>In words:</b> Rupees ${words((p-ps)/100)}${ps?' and '+words(ps)+' Paise':''} Only</p>`;
+}else h+='</table>';
+if(type==='QTN')h+=`<h4>General Terms & Conditions</h4><table>${terms.filter(t=>t.on).map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.p)}</td><td>${esc(t.t)}</td></tr>`).join('')}</table>`;
+if(type==='INV')h+=`<p class="pre">${esc(d.info)}</p>`;
+}else h+=`<p style="text-align:right"><b>Date: ${dt}</b></p><p class="pre" style="min-height:300px">${esc(d.body)}</p><p><b>Place: Pune<br>Date: ${dt}</b></p>`;
+const s=localStorage.getItem('sign');
+h+=`<div style="display:flex;justify-content:space-between;break-inside:avoid"><div>${type==='INV'?'':'Thanking You<br>Yours Faithfully,'}</div><div style="text-align:center">For <b>S K ENTERPRISES</b><br>${s?`<img src="${esc(s)}" height="80" alt="">`:'<br><br><br>'}<br>Authorised Signatory</div></div><img src="sk-footer.jpg" style="width:100%;margin-top:14px" alt="">`;
+$('paper').innerHTML=h;
+}
+function fill(d){
+fields.forEach(f=>$(f).value=d[f]||'');$('tax').checked=!!d.tax;
+rows=(d.rows||[]).map(x=>({...x}));terms=(d.terms||[]).map(x=>({...x}));days=(d.days||[]).map(x=>({...x}));
+editors();render();
+}
+function reset(){cur=null;const t=$('type').value;fill({...START[t],date:new Date().toLocaleDateString('en-CA'),terms:t==='QTN'?TERMS.map(([p,x])=>({p,t:x,on:true})):[]})}
+$('info').value=localStorage.getItem('info')||'';
+document.querySelector('.form').addEventListener('input',e=>{
+const box=e.target.closest('[data-a]'),k=e.target.dataset.k;
+if(box&&k){const x=({rows,terms,days})[box.dataset.a][box.dataset.i],c=e.target.checked;x[k]=k==='div'?(c?26:1):e.target.type==='checkbox'?c:e.target.value}
+localStorage.setItem('info',$('info').value);render();
+});
+$('rows').onclick=e=>{if(e.target.matches('[data-del]')){rows.splice(e.target.closest('[data-i]').dataset.i,1);editors();render()}};
+$('addRow').onclick=()=>{rows.push(row());editors();render()};
+$('addTerm').onclick=()=>{terms.push({p:'',t:'',on:true});editors();render()};
+$('type').onchange=reset;
+$('month').onchange=()=>{monthDays();editors();render()};
+$('toInv').onclick=()=>{
+const t=totals(),d=read();
+$('type').value='INV';reset();
+rows[1].q=+(t.sh+t.ot/10).toFixed(2);
+$('ship').value=d.site;$('to').value=d.company;$('equip').value=d.machine;
+editors();render();
+};
+$('fresh').onclick=reset;
+$('pick').onchange=()=>{const c=clients.find(c=>c.id==$('pick').value);if(c){$('to').value=c.name+'\n'+(c.address||'')+(c.gstin?'\nGSTIN: '+c.gstin:'');render()}};
+$('sign').onchange=e=>{const f=new FileReader();f.onload=()=>{localStorage.setItem('sign',f.result);render()};f.readAsDataURL(e.target.files[0])};
+$('save').onclick=async()=>{
+$('save').disabled=true;
+try{cur=cur?ok(await db.from('documents').update({data:read()}).eq('id',cur.id).select().single()):ok(await db.rpc('save_document',{p_type:$('type').value,p_data:read()}));render()}
+finally{$('save').disabled=false}
+};
+$('pdf').onclick=()=>{if(!cur)return alert('Pehle Save karo');render();window.print()};
+$('cliForm').onsubmit=async e=>{e.preventDefault();ok(await db.from('clients').insert(Object.fromEntries(new FormData(e.target))));e.target.reset();load()};
+
+async function load(){
+clients=ok(await db.from('clients').select().order('name'));
+$('cliList').innerHTML=clients.map(c=>`<div class="box pre"><b>${esc(c.name)}</b>\n${esc(c.address)}\n${esc(c.phone)}</div>`).join('');
+$('pick').innerHTML='<option value="">Choose saved client</option>'+clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+const enq=ok(await db.from('enquiries').select().order('created_at',{ascending:false}));
+$('badge').textContent=enq.filter(e=>!e.seen).length||'';
+$('enqList').innerHTML=enq.map(e=>`<div class="box"><b>${esc(e.company)}</b> (${esc(e.contact)}, ${esc(e.mobile)})<br>${esc(e.equipment)} | ${esc(e.site)} | ${esc(e.duration)}<br>${esc(e.details)}<br>${e.seen?'':`<button data-seen="${e.id}">Mark as read</button>`}</div>`).join('')||'No enquiries yet.';
+document.querySelectorAll('[data-seen]').forEach(b=>b.onclick=async()=>{ok(await db.from('enquiries').update({seen:true}).eq('id',b.dataset.seen));load()});
+const docs=ok(await db.from('documents').select().order('id',{ascending:false}));
+$('docList').innerHTML=docs.map(d=>`<div class="box">${esc(d.number)} | ${esc(d.data.to?.split('\n')[0])} <button data-open="${d.id}">Open</button></div>`).join('')||'Nothing saved yet.';
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+cur=docs.find(d=>d.id==b.dataset.open);$('type').value=cur.type;
+$('info').value=cur.data.info||'';fill(cur.data);
+show('doc')});
+}
+reset();load();
+setInterval(load,60000);
+</script></body></html>
