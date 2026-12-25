@@ -30,6 +30,12 @@ figure{margin:0;background:#fff;border-radius:6px;padding:10px;text-align:center
 [hidden]{display:none!important}
 @media(max-width:800px){nav{position:static;width:auto}main{margin:0;padding:12px}.banner{flex-direction:column}.banner img{width:100%}}
 @media print{main{margin:0;padding:0}}
+.sheet{border:1px solid #000;color:#000;font-family:'Times New Roman',serif}.sheet table{margin:0}.sheet td,.sheet th{border-color:#000}
+.sheet h3{text-align:center;margin:0;border-top:1px solid #000;padding:2px}
+.wide{width:100%;display:block}.bold{font-weight:700}.orange th{background:#f4b183}
+.band{border-top:1px solid #000;padding:8px}.cert{font-size:17px;padding:16px}
+.sig{display:flex;justify-content:space-between;border-top:1px solid #000;padding:6px 10px;break-inside:avoid}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style></head><body>
 <nav hidden>
 <img src="sk-logo.webp" alt="S.K. Enterprises"><button data-tab="home" class="on">Dashboard</button><button data-tab="enq">Enquiries <b id="badge"></b></button><button data-tab="cli">Clients</button><button data-tab="doc">Create</button><button data-tab="old">Saved documents</button><button id="logout">Logout</button>
@@ -61,8 +67,8 @@ figure{margin:0;background:#fff;border-radius:6px;padding:10px;text-align:center
 <p><label><input id="tax" type="checkbox"> Add SGST 9% + CGST 9%</label></p></div>
 <div id="qt"><b>Terms</b><div id="terms"></div><button id="addTerm">+ Term</button></div>
 <textarea id="body" rows="9" placeholder="Certificate / report text"></textarea>
-<textarea id="info" rows="6" placeholder="PAN, GSTIN, bank details (saved only on this device)"></textarea>
-<label>Stamp and signature image<input id="sign" type="file" accept="image/*"></label>
+
+
 <button id="save">Save</button> <button id="pdf">Download PDF</button> <button id="fresh">New</button>
 </div>
 <div id="paper"></div>
@@ -96,6 +102,8 @@ if(n)out.push(w(n));
 return out.join(' ')||'Zero';
 }
 
+const cfg=(await db.from('settings').select().maybeSingle()).data;
+if(!cfg)alert('private-settings.sql Supabase me run karo');
 let cur=null,clients=[],rows=[],terms=[];
 const fields=['title','date','to','ship','meta','equip','body','company','operator','site','machine','month'];
 let days=[];
@@ -115,7 +123,7 @@ $('days').innerHTML=days.map((x,i)=>`<div class="box" data-a="days" data-i="${i}
 $('rows').innerHTML=rows.map((x,i)=>`<div class="box it" data-a="rows" data-i="${i}"><label><input type="checkbox" data-k="on" ${x.on?'checked':''}> Include</label>Description / info<textarea data-k="d">${esc(x.d)}</textarea><div class="row"><input data-k="sac" value="${esc(x.sac)}" placeholder="SAC"><input data-k="u" value="${esc(x.u)}" placeholder="Unit"><label>No. of shifts / Qty<input data-k="q" type="number" step="0.01" value="${esc(x.q)}"></label><label>Rate (₹)<input data-k="r" type="number" value="${esc(x.r)}"></label></div><label><input type="checkbox" data-k="div" ${x.div>1?'checked':''}> Monthly rate ÷ 26</label> <label><input type="checkbox" data-k="info" ${x.info?'checked':''}> Details only (not in total)</label> <label><input type="checkbox" data-k="minus" ${x.minus?'checked':''}> Minus</label> <button data-del>Remove</button></div>`).join('');
 $('terms').innerHTML=terms.map((t,i)=>`<div class="box it" data-a="terms" data-i="${i}"><label><input type="checkbox" data-k="on" ${t.on?'checked':''}> Include</label><input data-k="p" value="${esc(t.p)}"><textarea data-k="t">${esc(t.t)}</textarea></div>`).join('');
 }
-const read=()=>({...Object.fromEntries(fields.map(f=>[f,$(f).value])),info:$('info').value,tax:$('tax').checked,rows,terms,days});
+const read=()=>({...Object.fromEntries(fields.map(f=>[f,$(f).value])),tax:$('tax').checked,rows,terms,days});
 
 function calc(x){
 if(!x.a||!x.b)return{h:0,sh:0,ot:0};
@@ -137,25 +145,24 @@ return`<h2 style="display:block!important;text-align:center;margin:0">SK ENTERPR
 }
 function render(){
 const d=read(),type=$('type').value,m=money();
-$('ts').hidden=type!=='TS';document.querySelector('.money').hidden=!m;$('qt').hidden=type!=='QTN';$('body').hidden=m||type==='TS';$('info').hidden=type!=='INV';
+$('ts').hidden=type!=='TS';document.querySelector('.money').hidden=!m;$('qt').hidden=type!=='QTN';$('body').hidden=m||type==='TS';
 if(type==='TS'){$('paper').innerHTML=sheet(d);return}
-const no=cur&&m?esc(cur.number):'(save)',dt=esc(d.date.split('-').reverse().join('/'));
-let h=`<img src="sk-header.jpg" style="width:100%" alt="S.K. Enterprises"><h3 style="text-align:center">${esc(d.title)}</h3>`;
+const no=cur&&m?esc(cur.number):'(save)',dt=esc(d.date.split('-').reverse().join('.'));
+let h=`<div class="sheet"><img src="sk-header.jpg" class="wide" alt="S.K. Enterprises">`;
 if(m){
-h+=`<table><tr><td class="pre" style="width:55%"><b>To,</b>\n${esc(d.to)}</td><td class="pre"><b>${type==='INV'?'Invoice':'Quotation'} No: ${no}\nDate: ${dt}</b>\n${esc(d.meta)}</td></tr>${d.ship?`<tr><td class="pre" colspan="2"><b>Shipped to / Site:</b> ${esc(d.ship)}</td></tr>`:''}</table>${d.equip?`<b>Equipment details:</b> ${esc(d.equip)}`:''}`;
+const inv=type==='INV';
 let sub=0,n=0;
-const list=rows.filter(x=>x.on).map(x=>{const amt=x.info?0:Math.round((+x.r||0)*(+x.q||0)/x.div*100)/100*(x.minus?-1:1);sub+=amt;return`<tr><td>${++n}</td><td class="pre">${esc(x.d)}</td><td>${esc(x.sac)}</td><td>${esc(x.q)}</td><td class="num">${fmt((+x.r||0)/x.div)}</td><td>${esc(x.u)}</td><td class="num">${x.info?'':fmt(amt)}</td></tr>`}).join('');
-h+=`<table><tr><th>Sr</th><th>Description</th><th>SAC</th><th>Qty</th><th>Rate</th><th>Unit</th><th>Amount</th></tr>${list}`;
+const list=rows.filter(x=>x.on).map(x=>{const amt=x.info?0:Math.round((+x.r||0)*(+x.q||0)/x.div*100)/100*(x.minus?-1:1);sub+=amt;return`<tr><td>${x.info?'':++n}</td><td class="pre">${esc(x.d)}</td>${inv?`<td>${esc(x.sac)}</td>`:''}<td>${esc(x.q)}</td><td>${esc(x.u)}</td><td class="num">${x.r===''?'':fmt((+x.r||0)/x.div)}</td><td class="num">${x.info?'':fmt(amt)}</td></tr>`}).join('');
+h+=`<h3>${esc(d.title)}</h3><table class="bold"><tr><td class="pre" style="width:55%">${inv?'To,\n':'M/s. '}${esc(d.to)}</td><td class="pre">${inv?'INVOICE NO: ':'Quotation No.: '}${no}\n\n${inv?'Date: ':'Quotation Date: '}${dt}\n${inv?esc(d.meta):''}</td></tr>${d.ship?`<tr><td class="pre" colspan="2">${inv?'Shipped To Add.- ':'Site Location - '}${esc(d.ship)}</td></tr>`:''}${d.equip?`<tr><td colspan="2">Equipment Details: ${esc(d.equip)}</td></tr>`:''}</table>
+<table><tr class="orange"><th>Sr.No.</th><th>DESCRIPTION</th>${inv?'<th>SAC CODE</th>':''}<th>Qty</th><th>UNIT</th><th>RATE</th><th>TOTAL AMOUNT</th></tr>${list}</table>`;
 if(d.tax){
-const tax=Math.round(sub*9)/100,total=Math.round((sub+2*tax)*100)/100,p=Math.round(total*100),ps=p%100;
-const line=(l,v)=>`<tr><td colspan="6" class="num"><b>${l}</b></td><td class="num">${fmt(v)}</td></tr>`;
-h+=line('Sub total',sub)+line('SGST @9%',tax)+line('CGST @9%',tax)+line('Grand total',total)+`</table><p><b>In words:</b> Rupees ${words((p-ps)/100)}${ps?' and '+words(ps)+' Paise':''} Only</p>`;
-}else h+='</table>';
-if(type==='QTN')h+=`<h4>General Terms & Conditions</h4><table>${terms.filter(t=>t.on).map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.p)}</td><td>${esc(t.t)}</td></tr>`).join('')}</table>`;
-if(type==='INV')h+=`<p class="pre">${esc(d.info)}</p>`;
-}else h+=`<p style="text-align:right"><b>Date: ${dt}</b></p><p class="pre" style="min-height:300px">${esc(d.body)}</p><p><b>Place: Pune<br>Date: ${dt}</b></p>`;
-const s=localStorage.getItem('sign');
-h+=`<div style="display:flex;justify-content:space-between;break-inside:avoid"><div>${type==='INV'?'':'Thanking You<br>Yours Faithfully,'}</div><div style="text-align:center">For <b>S K ENTERPRISES</b><br>${s?`<img src="${esc(s)}" height="80" alt="">`:'<br><br><br>'}<br>Authorised Signatory</div></div><img src="sk-footer.jpg" style="width:100%;margin-top:14px" alt="">`;
+const tax=Math.round(sub*9)/100,p=Math.round((sub+2*tax)*100),ps=p%100;
+h+=`<table class="bold"><tr><td rowspan="4" style="width:45%">In Words: Rupees ${words((p-ps)/100)}${ps?' and '+words(ps)+' Paise':''} Only</td><td>Sub Total</td><td class="num">${fmt(sub)}</td></tr><tr><td>SGST @9%</td><td class="num">${fmt(tax)}</td></tr><tr><td>CGST @9%</td><td class="num">${fmt(tax)}</td></tr><tr><td>Grand Total</td><td class="num">${fmt(p/100)}</td></tr></table>`;
+}
+if(!inv)h+=`<h3>General Terms & Condition:</h3><table><tr><th>Sr. No.</th><th>Particulars</th><th>Terms & Conditions</th></tr>${terms.filter(t=>t.on).map((t,i)=>`<tr><td>${i+1}.</td><td>${esc(t.p)}</td><td>${esc(t.t)}</td></tr>`).join('')}</table>`;
+else{const [sup,bank]=(cfg?.info||'').split('\n\n');h+=`<div class="band pre"><b>${esc(sup)}</b></div><div class="band pre">${esc(bank)}</div>`}
+}else h+=`<div class="band cert" style="text-align:center">Especially Supplier of All types Boom Lift and Scissor Lift LIFTING SOLUTIONS</div><div class="band cert"><p style="text-align:right"><b>DATE: ${dt}</b></p><h2 style="text-align:center;display:block!important">${esc(d.title)}</h2><p class="pre" style="text-align:center;min-height:280px">${esc(d.body)}</p><p><b>Place- Pune<br><br>Date - ${dt}</b></p></div>`;
+h+=`<div class="sig"><div>Thanking You<br>Yours Faithfully,</div><div style="text-align:center">For <b>S K ENTERPRISES</b><br>${cfg?.sign?`<img src="${esc(cfg.sign)}" width="140" alt="">`:'<br><br><br>'}<br>Authorised Signatory</div></div><img src="sk-footer.jpg" class="wide" alt=""></div>`;
 $('paper').innerHTML=h;
 }
 function fill(d){
@@ -164,11 +171,11 @@ rows=(d.rows||[]).map(x=>({...x}));terms=(d.terms||[]).map(x=>({...x}));days=(d.
 editors();render();
 }
 function reset(){cur=null;const t=$('type').value;fill({...START[t],date:new Date().toLocaleDateString('en-CA'),terms:t==='QTN'?TERMS.map(([p,x])=>({p,t:x,on:true})):[]})}
-$('info').value=localStorage.getItem('info')||'';
+
 document.querySelector('.form').addEventListener('input',e=>{
 const box=e.target.closest('[data-a]'),k=e.target.dataset.k;
 if(box&&k){const x=({rows,terms,days})[box.dataset.a][box.dataset.i],c=e.target.checked;x[k]=k==='div'?(c?26:1):e.target.type==='checkbox'?c:e.target.value}
-localStorage.setItem('info',$('info').value);render();
+render();
 });
 $('rows').onclick=e=>{if(e.target.matches('[data-del]')){rows.splice(e.target.closest('[data-i]').dataset.i,1);editors();render()}};
 $('addRow').onclick=()=>{rows.push(row());editors();render()};
@@ -185,7 +192,7 @@ editors();render();
 };
 $('fresh').onclick=reset;
 $('pick').onchange=()=>{const c=clients.find(c=>c.id==$('pick').value);if(c){$('to').value=c.name+'\n'+(c.address||'')+(c.gstin?'\nGSTIN: '+c.gstin:'');render()}};
-$('sign').onchange=e=>{const f=new FileReader();f.onload=()=>{localStorage.setItem('sign',f.result);render()};f.readAsDataURL(e.target.files[0])};
+
 $('save').onclick=async()=>{
 $('save').disabled=true;
 try{cur=cur?ok(await db.from('documents').update({data:read()}).eq('id',cur.id).select().single()):ok(await db.rpc('save_document',{p_type:$('type').value,p_data:read()}));render()}
@@ -206,7 +213,7 @@ const docs=ok(await db.from('documents').select().order('id',{ascending:false}))
 $('docList').innerHTML=docs.map(d=>`<div class="box">${esc(d.number)} | ${esc(d.data.to?.split('\n')[0])} <button data-open="${d.id}">Open</button></div>`).join('')||'Nothing saved yet.';
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
 cur=docs.find(d=>d.id==b.dataset.open);$('type').value=cur.type;
-$('info').value=cur.data.info||'';fill(cur.data);
+fill(cur.data);
 show('doc')});
 $('stats').innerHTML=[['Unread enquiries',enq.filter(e=>!e.seen).length],['Clients',clients.length],['Invoices',docs.filter(d=>d.type==='INV').length],['Quotations',docs.filter(d=>d.type==='QTN').length]].map(([l,n])=>`<div class="stat">${l}<b>${n}</b></div>`).join('');
 }
