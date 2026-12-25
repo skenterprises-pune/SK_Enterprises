@@ -17,12 +17,33 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #
 .pre{white-space:pre-wrap}.small{font-size:10px;line-height:1.2;margin:4px 0}.small td,.small th{padding:2px 4px}
 @media(max-width:800px){.cols{grid-template-columns:1fr}}
 @media print{@page{size:A4;margin:12mm}nav,.form,h2{display:none!important}body{background:#fff}main,#paper{padding:0;max-width:none}.cols{display:block}}
+nav{position:fixed;inset:0 auto 0 0;width:220px;flex-direction:column;flex-wrap:nowrap;overflow:auto}
+nav img{width:100%;background:#fff;border-radius:6px;padding:8px}
+nav button{background:none;text-align:left;font-size:15px;padding:12px}nav button.on,nav button:hover{background:#e25200}
+main{margin:0 0 0 220px;max-width:none;padding:24px}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#16242f;color:#fff;border-radius:8px;padding:24px;border-bottom:8px solid #ffc400}
+.banner img{width:40%;max-width:360px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.stat{background:#fff;border-top:4px solid #e25200;border-radius:6px;padding:18px}.stat b{display:block;font-size:34px}
+.grid button{padding:22px;font-size:16px}
+figure{margin:0;background:#fff;border-radius:6px;padding:10px;text-align:center}figure img{width:100%;height:170px;object-fit:contain}
+[hidden]{display:none!important}
+@media(max-width:800px){nav{position:static;width:auto}main{margin:0;padding:12px}.banner{flex-direction:column}.banner img{width:100%}}
+@media print{main{margin:0;padding:0}}
 </style></head><body>
-<nav>
-<button data-tab="enq">Enquiries <b id="badge"></b></button><button data-tab="cli">Clients</button><button data-tab="doc">Create</button><button data-tab="old">Saved documents</button><button id="logout">Logout</button>
+<nav hidden>
+<img src="sk-logo.webp" alt="S.K. Enterprises"><button data-tab="home" class="on">Dashboard</button><button data-tab="enq">Enquiries <b id="badge"></b></button><button data-tab="cli">Clients</button><button data-tab="doc">Create</button><button data-tab="old">Saved documents</button><button id="logout">Logout</button>
 </nav>
 <main hidden>
-<section id="enq"><h2>Received enquiries</h2><div id="enqList"></div></section>
+<section id="home">
+<div class="banner"><div><h1>Welcome, Santosh Kashid</h1><p>S.K. Enterprises | We lift with safe</p></div><img src="images/Boom%20Lift.jpg" alt="Boom lift"></div>
+<div class="grid" id="stats"></div>
+<h2>Quick create</h2>
+<div class="grid"><button data-new="INV">New invoice</button><button data-new="QTN">New quotation</button><button data-new="TS">New timesheet</button><button data-new="COMP">Competency certificate</button><button data-new="EXP">Experience certificate</button><button data-new="MNT">Maintenance report</button></div>
+<h2>Our equipment</h2>
+<div class="grid fleet"><figure><img src="images/Boom%20Lift.jpg" alt=""><figcaption>Boom Lift</figcaption></figure><figure><img src="images/Electric%20Boom%20Lift.jpg" alt=""><figcaption>Electric Boom Lift</figcaption></figure><figure><img src="images/Scissor%20Lift.webp" alt=""><figcaption>Scissor Lift</figcaption></figure></div>
+</section>
+<section id="enq" hidden><h2>Received enquiries</h2><div id="enqList"></div></section>
 <section id="cli" hidden><h2>Clients</h2>
 <form id="cliForm" class="box"><input name="name" placeholder="Company name" required><textarea name="address" placeholder="Address"></textarea><input name="gstin" placeholder="GSTIN"><input name="phone" placeholder="Phone"><button>Add client</button></form>
 <div id="cliList"></div></section>
@@ -36,7 +57,7 @@ table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #
 <textarea id="ship" placeholder="Shipped to / site location"></textarea>
 <textarea id="meta" rows="4" placeholder="Vendor code, W.O. no, W.O. date, Kind attn"></textarea>
 <input id="equip" placeholder="Equipment details">
-<b>Rows</b><div id="rows"></div><button id="addRow">+ Row</button>
+<b>Rows</b><div id="rows"></div><button id="addRow">+ Add charge row</button> <button id="addInfo">+ Add info row</button>
 <p><label><input id="tax" type="checkbox"> Add SGST 9% + CGST 9%</label></p></div>
 <div id="qt"><b>Terms</b><div id="terms"></div><button id="addTerm">+ Term</button></div>
 <textarea id="body" rows="9" placeholder="Certificate / report text"></textarea>
@@ -58,9 +79,10 @@ const ok=({data,error})=>{if(error){alert(error.message);throw error}return data
 const {data:{user}}=await db.auth.getUser();
 const prof=user&&(await db.from('profiles').select('role').eq('id',user.id).single()).data;
 if(prof?.role!=='owner'){location.replace('owner-login.html');throw 0}
-document.querySelector('main').hidden=false;
+document.querySelector('main').hidden=false;document.querySelector('nav').hidden=false;
 
-const show=t=>document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t);
+const show=t=>(document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)),document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t));
+document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{$('type').value=b.dataset.new;reset();show('doc')});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{show(b.dataset.tab);load()});
 $('logout').onclick=async()=>{await db.auth.signOut();location.replace('owner-login.html')};
 
@@ -81,7 +103,7 @@ const money=()=>['INV','QTN'].includes($('type').value);
 const row=(d='',sac='',q='1',u='MONTH',r='',div=1,on=true,minus=false)=>({d,sac,q,u,r,div,on,minus});
 const TERMS=[['Payment','100% payment with transportation in advance. Monthly bill payment within 7 days of bill submission. Advance will be adjusted in last bill.'],['Overtime','Extra working will be charged on pro-rata basis.'],['GST','GST @ 18% extra.'],['Transportation','Transportation charges for both sides will be provided by your company.'],['Loading / Unloading','At your scope and at your end.'],['Work Order','Equipment will be dispatched only after receipt of confirmed work order.'],['Accommodation','At your scope.'],['Diesel / Electric','Diesel / electric for operating the equipment will be provided by you at your cost.'],['Idle Charges','Idle charges due to client reasons (labour strike, heavy rain, material unavailability, no permission) are payable.'],['Shifts','Charges valid for 10 hours shift (including 1 hour lunch break) and 26 shifts in a month. Sunday is weekly off.'],['Local Issue','Any local issue will be solved by you.']];
 const START={
-INV:{title:'TAX INVOICE',meta:'Vendor Code: N/A\nW.O. No:\nW.O. Date:\nKind Attn:',tax:true,rows:[row('Rental charges for ... \nFor period: ... to ...','997319','1','MONTH','95000'),row('Shifts worked','','26','Shift','95000',26),row('Less: operator salary paid by client','','1','','',1,false,true),row('Transportation','','1','Both side','',1,false),row('Loading / unloading','','1','','',1,false)]},
+INV:{title:'TAX INVOICE',meta:'Vendor Code: N/A\nW.O. No:\nW.O. Date:\nKind Attn:',tax:true,rows:[{...row('Rental charges for ... \nFor period: ... to ...','997319','1','MONTH','95000'),info:true},row('Shifts worked','','26','Shift','95000',26),row('Less: operator salary paid by client','','1','','',1,false,true),row('Transportation','','1','Both side','',1,false),row('Loading / unloading','','1','','',1,false)]},
 QTN:{title:'QUOTATION',tax:false,rows:[row('Hiring charges for 45 Feet Electric Boom Lift','','1','MONTH','95000'),row('Transportation','','1','Both side','10000')]},
 COMP:{title:'COMPETENCY CERTIFICATE',body:'This is to certify that Mr. ________, employee working with SK ENTERPRISES as Aerial Work Platform (AWP) Operator. He is competent to operate Scissor Lift & Boom Lift up to ____ feet height. He has a working experience of ____ years as per documents available at SK ENTERPRISES.\n\nIt is also certified that this certificate has been issued after checking and confirmation of this competency by our competent Technical-in-charge.'},
 EXP:{title:'EXPERIENCE CERTIFICATE',body:'This is to certify that Mr. ________ has worked with SK ENTERPRISES as ________ from ________ to ________.'},
@@ -90,7 +112,7 @@ MNT:{title:'MAINTENANCE REPORT',body:'Equipment:\nSerial No:\nSite:\nWork done:\
 // Rows with ÷26: the row amount is per shift (monthly rate / 26)
 function editors(){
 $('days').innerHTML=days.map((x,i)=>`<div class="box" data-a="days" data-i="${i}"><b>${x.d}</b><div class="row"><input type="time" data-k="a" value="${esc(x.a)}"><input type="time" data-k="b" value="${esc(x.b)}"><input type="number" data-k="bd" value="${esc(x.bd)}" placeholder="B/D hours"><input data-k="rm" value="${esc(x.rm)}" placeholder="Remarks"></div></div>`).join('');
-$('rows').innerHTML=rows.map((x,i)=>`<div class="box it" data-a="rows" data-i="${i}"><label><input type="checkbox" data-k="on" ${x.on?'checked':''}> Include</label><textarea data-k="d">${esc(x.d)}</textarea><div class="row"><input data-k="sac" value="${esc(x.sac)}" placeholder="SAC"><input data-k="u" value="${esc(x.u)}" placeholder="Unit"><input data-k="q" type="number" value="${esc(x.q)}" placeholder="Qty"><input data-k="r" type="number" value="${esc(x.r)}" placeholder="Rate"></div><label><input type="checkbox" data-k="div" ${x.div>1?'checked':''}> Monthly rate ÷ 26</label> <label><input type="checkbox" data-k="minus" ${x.minus?'checked':''}> Minus</label> <button data-del>Remove</button></div>`).join('');
+$('rows').innerHTML=rows.map((x,i)=>`<div class="box it" data-a="rows" data-i="${i}"><label><input type="checkbox" data-k="on" ${x.on?'checked':''}> Include</label>Description / info<textarea data-k="d">${esc(x.d)}</textarea><div class="row"><input data-k="sac" value="${esc(x.sac)}" placeholder="SAC"><input data-k="u" value="${esc(x.u)}" placeholder="Unit"><label>No. of shifts / Qty<input data-k="q" type="number" step="0.01" value="${esc(x.q)}"></label><label>Rate (₹)<input data-k="r" type="number" value="${esc(x.r)}"></label></div><label><input type="checkbox" data-k="div" ${x.div>1?'checked':''}> Monthly rate ÷ 26</label> <label><input type="checkbox" data-k="info" ${x.info?'checked':''}> Details only (not in total)</label> <label><input type="checkbox" data-k="minus" ${x.minus?'checked':''}> Minus</label> <button data-del>Remove</button></div>`).join('');
 $('terms').innerHTML=terms.map((t,i)=>`<div class="box it" data-a="terms" data-i="${i}"><label><input type="checkbox" data-k="on" ${t.on?'checked':''}> Include</label><input data-k="p" value="${esc(t.p)}"><textarea data-k="t">${esc(t.t)}</textarea></div>`).join('');
 }
 const read=()=>({...Object.fromEntries(fields.map(f=>[f,$(f).value])),info:$('info').value,tax:$('tax').checked,rows,terms,days});
@@ -122,7 +144,7 @@ let h=`<img src="sk-header.jpg" style="width:100%" alt="S.K. Enterprises"><h3 st
 if(m){
 h+=`<table><tr><td class="pre" style="width:55%"><b>To,</b>\n${esc(d.to)}</td><td class="pre"><b>${type==='INV'?'Invoice':'Quotation'} No: ${no}\nDate: ${dt}</b>\n${esc(d.meta)}</td></tr>${d.ship?`<tr><td class="pre" colspan="2"><b>Shipped to / Site:</b> ${esc(d.ship)}</td></tr>`:''}</table>${d.equip?`<b>Equipment details:</b> ${esc(d.equip)}`:''}`;
 let sub=0,n=0;
-const list=rows.filter(x=>x.on).map(x=>{const amt=Math.round((+x.r||0)*(+x.q||0)/x.div*100)/100*(x.minus?-1:1);sub+=amt;return`<tr><td>${++n}</td><td class="pre">${esc(x.d)}</td><td>${esc(x.sac)}</td><td>${esc(x.q)}</td><td class="num">${fmt((+x.r||0)/x.div)}</td><td>${esc(x.u)}</td><td class="num">${fmt(amt)}</td></tr>`}).join('');
+const list=rows.filter(x=>x.on).map(x=>{const amt=x.info?0:Math.round((+x.r||0)*(+x.q||0)/x.div*100)/100*(x.minus?-1:1);sub+=amt;return`<tr><td>${++n}</td><td class="pre">${esc(x.d)}</td><td>${esc(x.sac)}</td><td>${esc(x.q)}</td><td class="num">${fmt((+x.r||0)/x.div)}</td><td>${esc(x.u)}</td><td class="num">${x.info?'':fmt(amt)}</td></tr>`}).join('');
 h+=`<table><tr><th>Sr</th><th>Description</th><th>SAC</th><th>Qty</th><th>Rate</th><th>Unit</th><th>Amount</th></tr>${list}`;
 if(d.tax){
 const tax=Math.round(sub*9)/100,total=Math.round((sub+2*tax)*100)/100,p=Math.round(total*100),ps=p%100;
@@ -150,6 +172,7 @@ localStorage.setItem('info',$('info').value);render();
 });
 $('rows').onclick=e=>{if(e.target.matches('[data-del]')){rows.splice(e.target.closest('[data-i]').dataset.i,1);editors();render()}};
 $('addRow').onclick=()=>{rows.push(row());editors();render()};
+$('addInfo').onclick=()=>{rows.push({...row('','','','',''),info:true});editors();render()};
 $('addTerm').onclick=()=>{terms.push({p:'',t:'',on:true});editors();render()};
 $('type').onchange=reset;
 $('month').onchange=()=>{monthDays();editors();render()};
@@ -185,6 +208,7 @@ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
 cur=docs.find(d=>d.id==b.dataset.open);$('type').value=cur.type;
 $('info').value=cur.data.info||'';fill(cur.data);
 show('doc')});
+$('stats').innerHTML=[['Unread enquiries',enq.filter(e=>!e.seen).length],['Clients',clients.length],['Invoices',docs.filter(d=>d.type==='INV').length],['Quotations',docs.filter(d=>d.type==='QTN').length]].map(([l,n])=>`<div class="stat">${l}<b>${n}</b></div>`).join('');
 }
 reset();load();
 setInterval(load,60000);
